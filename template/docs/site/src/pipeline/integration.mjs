@@ -1,8 +1,9 @@
-/** Astro integration: compiler JSON, version metadata, redirects, and link checks. */
+/** Astro integration: compiler JSON, deployment metadata, redirects, and link checks. */
 import { existsSync, readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { base, config, escapeHtml, version } from './project.mjs';
+import { base, escapeHtml } from './project.mjs';
+import { deployment } from './versions.mjs';
 import { compileDocumentation, redirectsJson } from './loader.mjs';
 import { checkLinks } from './check-links.mjs';
 
@@ -27,7 +28,7 @@ export function mojoDocumentation() {
         updateConfig({ vite: { plugins: [{
           name: 'mojo-docs-project-metadata',
           resolveId(id) { if (id === 'virtual:mojo-docs/project') return '\0mojo-docs-project'; },
-          load(id) { if (id === '\0mojo-docs-project') return `export const version = ${JSON.stringify(version)}; export const versionLabel = ${JSON.stringify(config.versionLabel || '')};`; },
+          load(id) { if (id === '\0mojo-docs-project') return `export const site = ${JSON.stringify({ ...deployment(base), base: new URL(base).pathname })};`; },
         }] } });
       },
       'astro:build:done': ({ dir }) => {

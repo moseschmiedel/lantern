@@ -23,6 +23,7 @@ export default defineConfig({
     editLink: config.editLink ? { baseUrl: config.editLink } : undefined,
     components: {
       SiteTitle: './src/components/SiteTitle.astro',
+      Banner: './src/components/Banner.astro',
       PageSidebar: './src/components/PageSidebar.astro',
       Sidebar: './src/components/Sidebar.astro',
     },

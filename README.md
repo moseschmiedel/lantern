@@ -17,8 +17,9 @@ internal link on each build. It is extracted from the Larecs documentation.
   the code your checks run.
 - A link and anchor check over the built HTML, a byte-identical rebuild check,
   and hooks for project checks such as running examples.
-- A GitHub Actions workflow that deploys `main` to GitHub Pages and each pull
-  request to a preview under `pr-preview/pr-<number>/`.
+- Versioned docs: a version menu beside the site title, like the Mojo docs.
+  `main` deploys to `dev/`, each GitHub release to `v<version>/`, and each
+  pull request to a preview under `pr-preview/pr-<number>/`.
 
 ## Add it to a project
 
@@ -68,9 +69,8 @@ workflow.
 | --- | --- | --- |
 | `title`, `description` | required, `''` | Site title and meta description. |
 | `repository` | required | GitHub URL for the header link and source links. |
-| `baseUrl` | required | Production URL. `DOCS_BASE_URL` overrides it. |
-| `version` | `''` | String, or `({ read, root }) => string`, shown under the title. |
-| `versionLabel` | — | Text before the version, such as `Development`. |
+| `baseUrl` | required | GitHub Pages root. `DOCS_BASE_URL` overrides it; the workflow sets it per deployment. |
+| `version` | `''` | String, or `({ read, root }) => string`, for `{{< version >}}`. |
 | `content` | `docs/src` | Authored pages. |
 | `examples` | `examples` | Root for `{{< example >}}` files. |
 | `mojo` | `['pixi', 'run', 'mojo']` | Command prefix for `mojo doc`. |
@@ -137,6 +137,36 @@ drops them and omits blocks marked `hide=true`. Run the doctests with a
 In docstrings, `[Name]` or `[module.Name label]` links to the symbol's
 reference page.
 
+## Versions
+
+The workflow lays out the `gh-pages` branch like this:
+
+| Path | Content |
+| --- | --- |
+| `dev/` | The latest build of `main`. |
+| `v<version>/` | A published GitHub release, written once and never replaced. |
+| `pr-preview/pr-<number>/` | A pull request preview, removed when the PR closes. |
+| `versions.json` | Every version readers can open. |
+| `index.html` | A redirect to the newest release, or to `dev/` before the first one. |
+
+Release tags must look like `v1.2.0`, `v1.2.0rc1`, or `v1.2.0-beta.2`; the
+build fails for other tags. After each `main` or release deployment,
+`node docs/site/publish-versions.mjs` rewrites `versions.json` and the root
+redirect, retrying when another deployment pushes first.
+
+The button beside the site title shows the build being read: *Development*,
+*PR #n*, or the release. Its menu reads `versions.json` at runtime, so older
+releases list newer ones without a rebuild. Choosing a version keeps the
+current page when it exists there and otherwise opens that version's home.
+Tags without a site build appear under *Earlier releases* and link to the
+tag on GitHub. Development docs, previews, and older releases show a notice
+linking to the same page in the latest release.
+
+`init.mjs --update` keeps the project's workflow, so a project installed
+before versioning must copy `template/.github/workflows/docs.yml` by hand.
+Files its earlier `main` deployments wrote at the Pages root stay there until
+removed from `gh-pages`.
+
 ## Commands
 
 | Command | Effect |
@@ -154,12 +184,13 @@ the copied `.gitignore` excludes.
 
 ```text
 template/
-  .github/workflows/docs.yml   build, Pages deploy, PR previews
+  .github/workflows/docs.yml   build, dev and release deploys, PR previews
   docs/src/                    starter pages
   docs/site/
     docs.config.mjs            project settings (project-owned)
     astro.config.mjs           Starlight setup from the config
     run.mjs                    build, verify, render, serve
+    publish-versions.mjs       release folders, versions.json, root redirect
     src/pipeline/
       project.mjs              config defaults, paths, git revision
       api.mjs                  package tree, symbol table, source lines
@@ -169,7 +200,8 @@ template/
       integration.mjs          redirects and link check after the build
       check-links.mjs          internal link and anchor check
       sidebar.mjs              sidebar helpers
-    src/components/            linked group labels, version, source link
+      versions.mjs             release order, deployment prefixes, manifest
+    src/components/            linked group labels, version menu and notice, source link
     src/styles/api.css         API reference styles
     test/pipeline.test.mjs     pipeline unit tests
 ```

@@ -6,11 +6,11 @@ export default {
   title: '{{TITLE}}',
   description: '{{DESCRIPTION}}',
   repository: '{{REPOSITORY}}',
-  // Production URL; DOCS_BASE_URL overrides it for PR previews.
+  // GitHub Pages root. The workflow builds main into dev/, releases into
+  // v<version>/, and PRs into pr-preview/pr-<number>/ via DOCS_BASE_URL.
   baseUrl: '{{BASE_URL}}',
-  // A string, or a function receiving { read, root } that returns one.
+  // Text for {{< version >}}: a string, or a function receiving { read, root }.
   version: '',
-  versionLabel: 'Development',
   // Authored pages (TOML front matter) and runnable example programs.
   content: 'docs/src',
   examples: 'examples',

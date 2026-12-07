@@ -7,6 +7,7 @@ import { regions, extractMojo, transformProse } from '../src/pipeline/content.mj
 import { sourceLocations, rootExports } from '../src/pipeline/api.mjs';
 import { formatDeclaration } from '../src/pipeline/declaration-layout.mjs';
 import { checkLinks } from '../src/pipeline/check-links.mjs';
+import { buildManifest, deployment, releases } from '../src/pipeline/versions.mjs';
 
 test('regions dedent excerpts and reject unbalanced markers', () => {
   const source = 'def main():\n    # region body\n    var x = 1\n    print(x)\n    # endregion body\n';
@@ -49,4 +50,28 @@ test('checkLinks reports broken pages and anchors', () => {
   writeFileSync(join(dir, 'index.html'), '<a href="/docs/a/#x">ok</a><a href="/docs/a/#y">bad</a><a href="/docs/b/">missing</a><a href="https://example.com/">ext</a>');
   writeFileSync(join(dir, 'a/index.html'), '<h2 id="x">X</h2>');
   assert.deepEqual(checkLinks(dir, 'https://example.org/docs/'), ['index.html: missing anchor /docs/a/#y', 'index.html: broken link /docs/b/']);
+});
+
+test('deployment classifies development, release, and preview prefixes', () => {
+  assert.deepEqual(deployment('https://me.github.io/p/dev/'), { kind: 'Development', root: '/p/', label: 'Development' });
+  assert.deepEqual(deployment('https://me.github.io/p/v1.2.0rc1/'), { kind: 'Release', root: '/p/', label: 'v1.2.0rc1' });
+  assert.deepEqual(deployment('https://me.github.io/p/pr-preview/pr-7/'), { kind: 'Preview', root: '/p/', label: 'PR #7' });
+  assert.deepEqual(deployment('https://me.github.io/p/'), { kind: 'Development', root: '/p/', label: 'Development' });
+  assert.equal(deployment('https://me.github.io/p/vendor/').kind, 'Development');
+});
+
+test('releases sort final releases after their prereleases', () => {
+  assert.deepEqual(releases(['v1.0.0', 'v1.0.0rc1', 'v1.0.0-beta.2', 'v0.9.0', 'v1.0.0', 'latest', 'dev']), ['v1.0.0', 'v1.0.0rc1', 'v1.0.0-beta.2', 'v0.9.0']);
+});
+
+test('buildManifest marks the latest build and links unbuilt tags to GitHub', () => {
+  const manifest = buildManifest(['dev', 'v1.0.0', 'v1.1.0', 'pr-preview'], ['v0.1.0', 'v1.0.0', 'v1.1.0'], 'https://github.com/me/p/');
+  assert.deepEqual(manifest, { default: 'v1.1.0/', versions: [
+    { id: 'dev', label: 'Development', path: 'dev/' },
+    { id: 'v1.1.0', label: 'v1.1.0', path: 'v1.1.0/', latest: true },
+    { id: 'v1.0.0', label: 'v1.0.0', path: 'v1.0.0/' },
+    { id: 'v0.1.0', label: 'v0.1.0', url: 'https://github.com/me/p/tree/v0.1.0' },
+  ] });
+  assert.equal(buildManifest(['dev'], [], 'https://github.com/me/p').default, 'dev/');
+  assert.throws(() => buildManifest([], ['v1.0.0'], 'https://github.com/me/p'), /no release or development/);
 });
