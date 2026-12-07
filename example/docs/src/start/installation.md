@@ -1,7 +1,7 @@
-+++
-title = "Installation"
-weight = 10
-+++
+---
+title: "Installation"
+weight: 10
+---
 
 Add the package to your Pixi workspace and import it:
 

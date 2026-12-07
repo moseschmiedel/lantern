@@ -1,7 +1,7 @@
-+++
-title = "Versioned documentation"
-weight = 30
-+++
+---
+title: "Versioned documentation"
+weight: 30
+---
 
 The workflow that `lantern-docs init` generates stages different builds on
 `gh-pages`. It expects a Pixi `docs` environment with Lantern installed and

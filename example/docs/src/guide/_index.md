@@ -1,6 +1,6 @@
-+++
-title = "Guide"
-+++
+---
+title: "Guide"
+---
 
 Create a {{< api Greeter >}} with a salutation, then greet someone:
 

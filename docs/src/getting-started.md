@@ -1,6 +1,6 @@
-+++
-title = "Build your first site"
-+++
+---
+title: "Build your first site"
+---
 
 Build and preview a documentation site for a Mojo package. You need Node.js
 22.12 or later and a [Pixi workspace](https://pixi.sh/latest/) where

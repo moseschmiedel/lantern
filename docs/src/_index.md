@@ -1,6 +1,6 @@
-+++
-title = "Lantern"
-+++
+---
+title: "Lantern"
+---
 
 Lantern builds documentation sites for Mojo projects. It renders Markdown
 guides and an API reference from `mojo doc` with Astro Starlight. It can

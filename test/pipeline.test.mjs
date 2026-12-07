@@ -7,11 +7,40 @@ import { fileURLToPath } from 'node:url';
 
 // The pipeline reads the project config on import.
 process.env.LANTERN_CONFIG = fileURLToPath(new URL('fixture/lantern.config.mjs', import.meta.url));
-const { regions, extractMojo, transformProse } = await import('../lib/content.mjs');
+const { parsePage, regions, extractMojo, transformProse } = await import('../lib/content.mjs');
 const { sourceLocations, rootExports } = await import('../lib/api.mjs');
 const { formatDeclaration } = await import('../lib/declaration-layout.mjs');
 const { checkLinks } = await import('../lib/check-links.mjs');
 const { buildManifest, deployment, releases } = await import('../lib/versions.mjs');
+
+test('parsePage reads YAML without consuming Markdown rules or indented delimiters', () => {
+  const header = [
+    '\uFEFF---',
+    'title: "Guide: setup"',
+    'description: |-',
+    '  ---',
+    'aliases:',
+    '  - /old/',
+    'draft: false',
+    'sidebar:',
+    '  hidden: true',
+    '---',
+  ].join('\r\n');
+  const body = '\r\nGuide text.\r\n\r\n---\r\n\r\nMore text.\r\n';
+  assert.deepEqual(parsePage(header + '\r\n' + body, 'guide.md'), {
+    data: { title: 'Guide: setup', description: '---', aliases: ['/old/'], draft: false, sidebar: { hidden: true } },
+    body,
+  });
+});
+
+test('parsePage accepts legacy TOML and reports invalid front matter with its path', () => {
+  const { data, body } = parsePage('+++\ntitle = "Legacy"\n+++\nBody', 'legacy.md');
+  assert.equal(data.title, 'Legacy');
+  assert.equal(body, 'Body');
+  assert.throws(() => parsePage('---\ntitle: Guide\n+++\n', 'guide.md'), /guide\.md must start with YAML front matter/);
+  assert.throws(() => parsePage('---\ntitle: [\n---\n', 'guide.md'), /Invalid front matter in guide\.md/);
+  assert.throws(() => parsePage('---\n- Guide\n---\n', 'guide.md'), /guide\.md must contain a mapping/);
+});
 
 test('regions dedent excerpts and reject unbalanced markers', () => {
   const source = 'def main():\n    # region body\n    var x = 1\n    print(x)\n    # endregion body\n';

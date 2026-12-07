@@ -1,6 +1,6 @@
-+++
-title = "{{TITLE}}"
-+++
+---
+title: "{{TITLE}}"
+---
 
 {{DESCRIPTION}}
 

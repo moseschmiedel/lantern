@@ -1,6 +1,6 @@
-+++
-title = "Installation"
-weight = 10
-+++
+---
+title: "Installation"
+weight: 10
+---
 
 Describe how to install {{TITLE}}.

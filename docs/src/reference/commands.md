@@ -1,7 +1,7 @@
-+++
-title = "Commands"
-weight = 10
-+++
+---
+title: "Commands"
+weight: 10
+---
 
 Run `lantern-docs` from your project directory. With Node.js 22.12 or later,
 you can run the npm package with `npx lantern-docs`. For API generation,

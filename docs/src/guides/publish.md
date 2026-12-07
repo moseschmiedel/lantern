@@ -1,7 +1,7 @@
-+++
-title = "Publish to GitHub Pages"
-weight = 20
-+++
+---
+title: "Publish to GitHub Pages"
+weight: 20
+---
 
 Publish the latest build of your site whenever you push to `main`.
 

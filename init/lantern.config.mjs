@@ -8,7 +8,7 @@ export default ({ section, apiSection }) => ({
   baseUrl: '{{BASE_URL}}',
   // Text for {{< version >}}: a string, or a function receiving { read, root }.
   version: '',
-  // Authored pages (TOML front matter), static files, and runnable examples.
+  // Authored pages (YAML front matter), static files, and runnable examples.
   content: 'docs/src',
   static: 'docs/static',
   examples: 'examples',
