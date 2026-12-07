@@ -58,7 +58,7 @@ if (values.update) {
 Add a docs environment to pixi.toml:
 
   [feature.docs.dependencies]
-  nodejs = ">=22"
+  nodejs = ">=22.12,<27"
 
   [feature.docs.tasks]
   docs-build = "node docs/site/run.mjs build"
