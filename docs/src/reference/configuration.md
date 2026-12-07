@@ -1,7 +1,7 @@
-+++
-title = "Configuration"
-weight = 20
-+++
+---
+title: "Configuration"
+weight: 20
+---
 
 `lantern.config.mjs` exports the settings, or a function that receives the
 sidebar helpers and returns them:
