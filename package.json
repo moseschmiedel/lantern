@@ -1,0 +1,42 @@
+{
+  "name": "lantern-docs",
+  "version": "0.1.0",
+  "description": "Documentation sites for Mojo projects: authored guides, a generated API reference, and versioned GitHub Pages deploys.",
+  "license": "MIT",
+  "homepage": "https://github.com/moseschmiedel/lantern#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moseschmiedel/lantern.git"
+  },
+  "bugs": {
+    "url": "https://github.com/moseschmiedel/lantern/issues"
+  },
+  "type": "module",
+  "bin": {
+    "lantern-docs": "bin/lantern-docs.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "src/",
+    "init/"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "keywords": [
+    "mojo",
+    "documentation",
+    "astro",
+    "starlight",
+    "github-pages"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.0",
+    "astro": "7.4.11",
+    "smol-toml": "1.9.1"
+  }
+}

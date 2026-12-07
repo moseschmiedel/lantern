@@ -1,0 +1,67 @@
+name: Release
+
+# Publishing a GitHub release whose tag matches package.json publishes Lantern
+# to npm and to the tree-d channel on prefix.dev.
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  check:
+    name: Check the release tag
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - name: Compare the tag with package.json
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if [ "${TAG}" != "v${version}" ]; then
+            echo "::error::Tag ${TAG} does not match package.json version ${version}"
+            exit 1
+          fi
+
+  npm:
+    name: Publish to npm
+    needs: check
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing and provenance
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm publish --provenance --access public
+
+  conda:
+    name: Publish conda package (${{ matrix.os }})
+    needs: check
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15]
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      id-token: write # prefix.dev trusted publishing
+    steps:
+      - uses: actions/checkout@v6
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          environments: conda
+      - name: Build
+        run: pixi run -e conda conda-build
+      - name: Upload
+        run: |
+          for package in output/conda/*/lantern-docs-*.conda; do
+            pixi run -e conda rattler-build upload prefix --channel tree-d "${package}"
+          done

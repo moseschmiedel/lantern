@@ -1,7 +1,0 @@
----
-import { version, versionLabel } from 'virtual:mojo-docs/project';
-import Default from '@astrojs/starlight/components/SiteTitle.astro';
-const label = [versionLabel, version].filter(Boolean).join(' · ');
----
-<div><Default {...Astro.props} />{label && <span class="version">{label}</span>}</div>
-<style>.version { display: block; font-size: .75rem; color: var(--sl-color-gray-2); }</style>
