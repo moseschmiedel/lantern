@@ -52,6 +52,8 @@ tests:
 about:
   license: MIT
   license_file: LICENSE
+  homepage: https://github.com/moseschmiedel/lantern
+  repository: https://github.com/moseschmiedel/lantern
   summary: Documentation sites for Mojo projects
   description: |
     Lantern builds a documentation site from authored Markdown pages and an API
