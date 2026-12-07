@@ -86,7 +86,7 @@ jobs:
         with:
           environments: docs
       - name: Update the version index and root redirect
-        run: pixi run -e docs lantern publish-versions
+        run: pixi run -e docs lantern-docs publish-versions
 
   deploy-release:
     name: Deploy release docs
@@ -110,7 +110,7 @@ jobs:
       - name: Publish the release once and update the version index
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: pixi run -e docs lantern publish-versions --build release-docs --version "${RELEASE_TAG}"
+        run: pixi run -e docs lantern-docs publish-versions --build release-docs --version "${RELEASE_TAG}"
 
   preview:
     name: Deploy PR preview

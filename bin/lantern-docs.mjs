@@ -10,7 +10,7 @@ const { version } = JSON.parse(readFileSync(join(packageDir, 'package.json'), 'u
 
 const usage = `Lantern🏮 ${version}: documentation sites for Mojo projects
 
-Usage: lantern <command> [options]
+Usage: lantern-docs <command> [options]
 
 Commands:
   init               Create lantern.config.mjs, starter pages, and the Pages workflow
@@ -48,7 +48,7 @@ const command = positionals[0];
 
 /** Copies `init/` into the project, filling `{{PLACEHOLDER}}`s and skipping existing files. */
 function init() {
-  for (const key of ['title', 'repository', 'base-url', 'package']) if (!values[key]) throw new Error(`lantern init requires --${key}`);
+  for (const key of ['title', 'repository', 'base-url', 'package']) if (!values[key]) throw new Error(`lantern-docs init requires --${key}`);
   const project = resolve(positionals[1] || '.');
   const template = join(packageDir, 'init');
   const replacements = {
@@ -69,15 +69,18 @@ function init() {
     console.log('added   .lantern/ to .gitignore');
   }
   console.log(`
-Add a docs environment to pixi.toml:
+Add the tree-d channel and a docs environment to pixi.toml:
+
+  [workspace]
+  channels = [..., "https://prefix.dev/tree-d"]
 
   [feature.docs.dependencies]
   lantern-docs = ">=${version.split('.').slice(0, 2).join('.')}"
 
   [feature.docs.tasks]
-  docs-build = "lantern build"
-  docs-verify = "lantern verify"
-  docs-serve = "lantern serve"
+  docs-build = "lantern-docs build"
+  docs-verify = "lantern-docs verify"
+  docs-serve = "lantern-docs serve"
 
   [environments]
   docs = ["docs"]

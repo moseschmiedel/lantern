@@ -21,6 +21,7 @@ source:
       - package.json
       - package-lock.json
       - README.md
+      - LICENSE
 
 build:
   number: 0
@@ -34,8 +35,8 @@ build:
     - cp -R bin lib src init package.json package-lock.json README.md "$PREFIX/lib/lantern-docs/"
     - cd "$PREFIX/lib/lantern-docs" && npm ci --omit=dev --no-audit --no-fund --os=${{ npm_os }} --cpu=${{ npm_cpu }} ${{ "--libc=glibc" if linux else "" }}
     - rm "$PREFIX/lib/lantern-docs/package-lock.json"
-    - printf '#!/bin/sh\nexec node "$(dirname "$0")/../lib/lantern-docs/bin/lantern.mjs" "$@"\n' > "$PREFIX/bin/lantern"
-    - chmod +x "$PREFIX/bin/lantern"
+    - printf '#!/bin/sh\nexec node "$(dirname "$0")/../lib/lantern-docs/bin/lantern-docs.mjs" "$@"\n' > "$PREFIX/bin/lantern-docs"
+    - chmod +x "$PREFIX/bin/lantern-docs"
 
 requirements:
   build:
@@ -45,10 +46,12 @@ requirements:
 
 tests:
   - script:
-      - lantern --version
-      - lantern --help
+      - lantern-docs --version
+      - lantern-docs --help
 
 about:
+  license: MIT
+  license_file: LICENSE
   summary: Documentation sites for Mojo projects
   description: |
     Lantern builds a documentation site from authored Markdown pages and an API

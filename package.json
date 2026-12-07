@@ -2,9 +2,10 @@
   "name": "lantern-docs",
   "version": "0.1.0",
   "description": "Documentation sites for Mojo projects: authored guides, a generated API reference, and versioned GitHub Pages deploys.",
+  "license": "MIT",
   "type": "module",
   "bin": {
-    "lantern": "bin/lantern.mjs"
+    "lantern-docs": "bin/lantern-docs.mjs"
   },
   "files": [
     "bin/",
@@ -15,7 +16,13 @@
   "engines": {
     "node": ">=22.12"
   },
-  "keywords": ["mojo", "documentation", "astro", "starlight", "github-pages"],
+  "keywords": [
+    "mojo",
+    "documentation",
+    "astro",
+    "starlight",
+    "github-pages"
+  ],
   "scripts": {
     "test": "node --test test/"
   },

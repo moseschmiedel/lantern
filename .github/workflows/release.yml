@@ -1,7 +1,7 @@
 name: Release
 
 # Publishing a GitHub release whose tag matches package.json publishes Lantern
-# to npm and to the prefix.dev channel named by the PREFIX_CHANNEL variable.
+# to npm and to the tree-d channel on prefix.dev.
 on:
   release:
     types: [published]
@@ -61,9 +61,7 @@ jobs:
       - name: Build
         run: pixi run -e conda conda-build
       - name: Upload
-        env:
-          CHANNEL: ${{ vars.PREFIX_CHANNEL }}
         run: |
           for package in output/conda/*/lantern-docs-*.conda; do
-            pixi run -e conda rattler-build upload prefix --channel "${CHANNEL}" "${package}"
+            pixi run -e conda rattler-build upload prefix --channel tree-d "${package}"
           done

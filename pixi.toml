@@ -11,8 +11,8 @@ mojo = ">=1.0,<2"
 install = "npm ci --no-audit --no-fund"
 test = { cmd = "node --test test/", depends-on = ["install"] }
 # Builds the example project twice and checks the rebuild is identical.
-example = { cmd = "node ../bin/lantern.mjs verify", cwd = "example", depends-on = ["install"] }
-example-serve = { cmd = "node ../bin/lantern.mjs serve", cwd = "example", depends-on = ["install"] }
+example = { cmd = "node ../bin/lantern-docs.mjs verify", cwd = "example", depends-on = ["install"] }
+example-serve = { cmd = "node ../bin/lantern-docs.mjs serve", cwd = "example", depends-on = ["install"] }
 
 [feature.conda.dependencies]
 rattler-build = ">=0.80"

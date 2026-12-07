@@ -29,7 +29,7 @@ Lantern means updating one dependency.
 1. Create the config, starter pages, and the Pages workflow in your project:
 
    ```sh
-   npx lantern-docs init \
+   pixi exec -c https://prefix.dev/tree-d -c conda-forge -s lantern-docs lantern-docs init \
      --title "My Project" \
      --description "One sentence about the project." \
      --repository https://github.com/me/my-project \
@@ -47,15 +47,15 @@ Lantern means updating one dependency.
    lantern-docs = ">=0.1"
 
    [feature.docs.tasks]
-   docs-build = "lantern build"
-   docs-verify = "lantern verify"
-   docs-serve = "lantern serve"
+   docs-build = "lantern-docs build"
+   docs-verify = "lantern-docs verify"
+   docs-serve = "lantern-docs serve"
 
    [environments]
    docs = ["docs"]
    ```
 
-   Add the channel that hosts `lantern-docs` to `channels`.
+   Add `https://prefix.dev/tree-d` to the workspace `channels`.
 
 3. Run `pixi run docs-serve` and open the printed URL. Edits to pages,
    examples, and Mojo sources reload the page; source edits re-run
@@ -64,19 +64,19 @@ Lantern means updating one dependency.
 4. To publish, push the workflow and set the repository's Pages source to the
    `gh-pages` branch.
 
-Without Pixi, install the npm package and run `npx lantern build`. It needs
+Without Pixi, run the npm package: `npx lantern-docs build`. It needs
 Node.js 22.12 or later and `mojo` for the API reference.
 
 ## Commands
 
 | Command | Effect |
 | --- | --- |
-| `lantern init` | Writes `lantern.config.mjs`, `docs/src/` starter pages, and `.github/workflows/docs.yml`. |
-| `lantern build` | Runs `checks.beforeBuild`, builds the site with Astro warnings as errors, checks links, then runs `checks.afterBuild`. |
-| `lantern verify` | `build`, then a second build whose output must be byte-identical. |
-| `lantern render` | The site build without project checks. |
-| `lantern serve` | Astro's development server with live reload. |
-| `lantern publish-versions` | Updates `versions.json` and the root redirect on `gh-pages`; with `--build DIR --version TAG`, first adds that release. |
+| `lantern-docs init` | Writes `lantern.config.mjs`, `docs/src/` starter pages, and `.github/workflows/docs.yml`. |
+| `lantern-docs build` | Runs `checks.beforeBuild`, builds the site with Astro warnings as errors, checks links, then runs `checks.afterBuild`. |
+| `lantern-docs verify` | `build`, then a second build whose output must be byte-identical. |
+| `lantern-docs render` | The site build without project checks. |
+| `lantern-docs serve` | Astro's development server with live reload. |
+| `lantern-docs publish-versions` | Updates `versions.json` and the root redirect on `gh-pages`; with `--build DIR --version TAG`, first adds that release. |
 
 Every command reads `lantern.config.mjs` from the working directory; pass
 `--config PATH` to use another file. The site is written to `.lantern/site/`.
@@ -198,12 +198,12 @@ pixi run -e conda conda-build
 
 `example/` exercises the API reference, example includes, and project checks
 against a real `mojo doc`. Publishing a GitHub release whose tag matches
-`package.json` publishes the npm package and the conda packages for
+`package.json` publishes the npm package and uploads the conda packages to the `tree-d` channel on prefix.dev for
 linux-64, linux-aarch64, and osx-arm64 (see `.github/workflows/release.yml`).
 
 ### How it runs
 
-`lantern build` runs Astro with its root in the project's `.lantern/`
+`lantern-docs build` runs Astro with its root in the project's `.lantern/`
 directory. Astro compiles only files inside its root, so Lantern links its
 own package and its `node_modules` into `.lantern/` and runs Node with
 `--preserve-symlinks`. The site code, Starlight components, and pipeline
@@ -212,8 +212,8 @@ in place.
 
 | Path | Content |
 | --- | --- |
-| `bin/lantern.mjs` | CLI and `init`. |
+| `bin/lantern-docs.mjs` | CLI and `init`. |
 | `lib/` | Config loading, `mojo doc` and page pipeline, link check, Astro config, commands, version publishing. |
 | `src/` | Astro source: Starlight component overrides, styles, content config. |
-| `init/` | Files `lantern init` writes. |
+| `init/` | Files `lantern-docs init` writes. |
 | `conda/recipe.yaml` | Conda package recipe. |
