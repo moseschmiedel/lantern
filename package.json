@@ -1,6 +1,6 @@
 {
   "name": "lantern-docs",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Documentation sites for Mojo projects: authored guides, a generated API reference, and versioned GitHub Pages deploys.",
   "license": "MIT",
   "homepage": "https://github.com/moseschmiedel/lantern#readme",

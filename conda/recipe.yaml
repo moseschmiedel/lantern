@@ -2,7 +2,7 @@
 # platform, because Astro's bundler dependencies ship native binaries.
 context:
   # Keep equal to package.json; test/package.test.mjs checks it.
-  version: "0.1.0"
+  version: "0.2.0"
   npm_os: ${{ "linux" if linux else "darwin" }}
   npm_cpu: ${{ "arm64" if aarch64 or arm64 else "x64" }}
 
