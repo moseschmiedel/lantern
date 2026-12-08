@@ -9,7 +9,7 @@ mojo = ">=1.0,<2"
 
 [tasks]
 install = "npm ci --no-audit --no-fund"
-test = { cmd = "node --test test/", depends-on = ["install"] }
+test = { cmd = "npm test", depends-on = ["install"] }
 # Builds the example project twice and checks the rebuild is identical.
 example = { cmd = "node ../bin/lantern-docs.mjs verify", cwd = "example", depends-on = ["install"] }
 example-serve = { cmd = "node ../bin/lantern-docs.mjs serve", cwd = "example", depends-on = ["install"] }

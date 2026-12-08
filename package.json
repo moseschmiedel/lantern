@@ -32,7 +32,7 @@
     "github-pages"
   ],
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test \"test/**/*.test.mjs\""
   },
   "dependencies": {
     "@astrojs/starlight": "0.43.0",
